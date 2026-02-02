@@ -26,7 +26,7 @@ name = "tdf"
 ratatui = { git = "https://github.com/itsjunetime/ratatui.git" }
 # ratatui = { path = "./ratatui/ratatui/" }
 # We're using this to have the vb64 feature (for faster base64 encoding, since that does take up a good bit of time when converting images to the `Protocol`. It also just includes a few more features that I'm waiting on main to upstream
-ratatui-image = { git = "https://github.com/itsjunetime/ratatui-image.git", branch = "vb64_on_personal", default-features = false }
+ratatui-image = { git = "https://github.com/benjajaja/ratatui-image.git", branch = "missing_kitty_tmux_escapes", default-features = false }
 # ratatui-image = { path = "./ratatui-image", default-features = false }
 crossterm = { version = "0.29.0", features = ["event-stream"] }
 image = { version = "0.25.1", features = ["pnm", "rayon", "png"], default-features = false }
@@ -51,7 +51,7 @@ lto = "fat"
 
 [features]
 default = ["nightly"]
-nightly = ["ratatui-image/vb64"]
+nightly = []
 tracing = ["tokio/tracing", "dep:console-subscriber"]
 epub = ["mupdf/epub"]
 cbz = ["mupdf/cbz"]
@@ -67,6 +67,13 @@ harness = false
 [[bin]]
 name = "for_profiling"
 path = "./benches/for_profiling.rs"
+
+[patch.crates-io]
+ratatui = { git = "https://github.com/itsjunetime/ratatui.git" }
+ratatui-core = { git = "https://github.com/itsjunetime/ratatui.git" }
+ratatui-widgets = { git = "https://github.com/itsjunetime/ratatui.git" }
+ratatui-macros = { git = "https://github.com/itsjunetime/ratatui.git" }
+ratatui-crossterm = { git = "https://github.com/itsjunetime/ratatui.git" }
 
 [lints.clippy]
 uninlined_format_args = "warn"
